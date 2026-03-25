@@ -49,7 +49,7 @@
 
 <div class="overlay" id="overlay">
   <div class="popup">
-    du wurdest gescammt
+    Du hast ein Problem!
     <br />
     <button onclick="closePopup()">ok</button>
   </div>
@@ -62,17 +62,14 @@
   });
 
   function closePopup() {
-    // Öffnet Eaglercraft (sofern der Browser-Protokollhandler eingerichtet ist)
-    // oder die offizielle Seite als Fallback.
-    const appUrl = "eaglercraftx1.8://";
-    const webUrl = "https://www.youtube.com/";
+    // Ersetze das Popup-Inhalt und zeige das neue Popup mit "bist du dumm".
+    const overlay = document.getElementById("overlay");
+    const popup = overlay.querySelector('.popup');
+    popup.innerHTML = 'hinter dir pass auf<br><button onclick="closeSecondPopup()">ok</button>';
+    overlay.style.display = 'flex';
+  }
 
-    // Versucht, den lokalen Protokoll-Handler zu öffnen.
-    window.location.href = appUrl;
-
-    // Als Alternative zusätzlich Tab öffnen (falls Protokoll nicht installiert ist).
-    window.open(webUrl, "_blank");
-
+  function closeSecondPopup() {
     document.getElementById("overlay").style.display = "none";
   }
 </script>
